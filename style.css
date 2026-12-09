@@ -1,0 +1,502 @@
+:root {
+  --primary: #4f46e5;
+  --primary-light: #6366f1;
+  --accent: #06b6d4;
+  --violet: #7c3aed;
+  --danger: #f43f5e;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.92);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: rgba(226, 232, 240, 0.9);
+  --shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 50%, #fdf4ff 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 20px 16px 48px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* دوائر إضاءة خلفية ناعمة */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(70px);
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 280px;
+  height: 280px;
+  background: linear-gradient(135deg, #818cf8, #22d3ee);
+  top: -80px;
+  right: -60px;
+}
+
+.orb-2 {
+  width: 260px;
+  height: 260px;
+  background: linear-gradient(135deg, #c084fc, #fb7185);
+  bottom: -80px;
+  left: -60px;
+}
+
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* الترويسة */
+.app-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.logo-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--primary), var(--violet), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e1b4b, #4f46e5, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.app-header p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* البطاقات */
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+/* بطاقة مفتاح API القابلة للطي */
+.api-card {
+  padding: 14px 18px;
+}
+
+.api-summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.api-summary::-webkit-details-marker {
+  display: none;
+}
+
+.key-pill {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #be123c;
+  font-weight: 700;
+}
+
+.key-pill.saved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.api-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.api-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.api-row {
+  display: flex;
+  gap: 8px;
+}
+
+.api-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  direction: ltr;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.api-row input:focus {
+  border-color: var(--primary);
+}
+
+/* البطاقة الرئيسية */
+.hero-card {
+  text-align: center;
+  padding: 24px 20px;
+}
+
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #eef2ff;
+  margin-bottom: 14px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.status-dot.listening {
+  background: var(--danger);
+  animation: pulseDot 1.2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+.status-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.status-badge.listening {
+  color: var(--danger);
+}
+
+.status-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #1e293b;
+  margin-bottom: 16px;
+  min-height: 44px;
+}
+
+.visualizer-wrap {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.volume-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--danger));
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--violet));
+  color: #ffffff;
+  padding: 15px 20px;
+  font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28);
+}
+
+.btn-primary.active {
+  background: linear-gradient(135deg, #e11d48, #f43f5e);
+  box-shadow: 0 8px 22px rgba(244, 63, 94, 0.35);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1.5px solid #c7d2fe;
+  padding: 12px 16px;
+  font-size: 0.94rem;
+}
+
+.btn-outline.active {
+  background: #fff1f2;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+.btn-text {
+  background: transparent;
+  color: #ef4444;
+  font-size: 0.85rem;
+  padding: 4px 8px;
+}
+
+/* قسم التذكيرات */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 0 4px;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.count-badge {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  padding: 30px 20px;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+/* بطاقة التذكير */
+.reminder-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-right: 5px solid var(--primary);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s;
+}
+
+.reminder-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.reminder-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.reminder-time {
+  background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+  color: #3730a3;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reminder-transcript {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.reminder-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-link {
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-link.gcal {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.action-link.alarm-btn {
+  background: linear-gradient(135deg, #ede9fe, #fae8ff);
+  color: #6d28d9;
+}
+
+.action-link.edit-btn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.action-link.delete-btn {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+/* نموذج التعديل */
+.edit-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.edit-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.edit-field input {
+  padding: 9px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+}
+
+.edit-field input:focus {
+  border-color: var(--primary);
+}
+
+.edit-row {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-row .edit-field {
+  flex: 1;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-save-edit {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.btn-cancel-edit {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
